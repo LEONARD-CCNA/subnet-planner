@@ -1,0 +1,31 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - name: Open the page in a real browser
+        run: |
+          google-chrome --headless --no-sandbox --dump-dom "file://$PWD/dist/index.html#b=192.168.1.0%2F24&n=Labs~100~20&n=Staff~50" > page.html
+          grep -q '192.168.1.128/26' page.html
+          grep -q '255.255.255.128' page.html
+          grep -q 'What\|Write\|How\|Are\|Which' page.html
+      - uses: actions/upload-artifact@v6
+        with:
+          name: subnet-planner
+          path: dist/index.html

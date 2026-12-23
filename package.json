@@ -1,0 +1,19 @@
+{
+  "name": "subnet-planner",
+  "version": "1.0.0",
+  "description": "VLSM subnet and IP address planner that runs in the browser",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "build": "node build.ts",
+    "check": "tsc",
+    "test": "node --test \"test/*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "esbuild": "^0.28.0",
+    "typescript": "^7.1.2"
+  }
+}

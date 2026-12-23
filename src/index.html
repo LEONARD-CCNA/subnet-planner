@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subnet planner</title>
+<meta name="description" content="Fit networks into a block of addresses, see the space, and take the result with you.">
+<link rel="icon" href="data:,">
+<style>/* style */</style>
+</head>
+<body>
+<header>
+  <h1>Subnet planner</h1>
+  <nav id="tabs"><button type="button" data-tab="plan" aria-pressed="true">Plan</button><button type="button" data-tab="look" aria-pressed="false">Look up</button><button type="button" data-tab="lists" aria-pressed="false">Lists</button><button type="button" data-tab="practice" aria-pressed="false">Practise</button></nav>
+</header>
+<main>
+<section id="plan">
+  <div class="card">
+    <div class="row">
+      <label>Block to divide <input id="block" spellcheck="false" autocomplete="off"></label>
+      <label>Room to grow, % <input id="growth" type="number" min="0" max="1000"></label>
+      <label class="check"><input id="short" type="checkbox"> /31 for links between two routers</label>
+    </div>
+    <table class="needs"><thead><tr><th>Network</th><th>Addresses</th><th>VLAN</th><th>Keep at</th><th></th></tr></thead><tbody id="needs"></tbody></table>
+    <button id="add" type="button">Add a network</button>
+    <p class="quiet">Count the router's address too. Two addresses means a link between two routers. "Keep at" is for a network that already has its place, like 10.10.1.0.</p>
+  </div>
+  <p id="mistake" role="alert" hidden></p>
+  <div id="result">
+    <div class="card"><div class="head"><h2 id="whole"></h2><span id="sum" class="quiet"></span></div><div id="map" role="img"></div><p id="legend" class="quiet"></p></div>
+    <div class="card">
+      <div class="scroll"><table id="table"></table></div>
+      <div class="buttons"><button id="save" type="button">Save as CSV</button><button id="config" type="button">Cisco config</button><button id="print" type="button">Print</button><button id="copy" type="button">Copy a link to this plan</button><span id="did" role="status" class="quiet"></span></div>
+      <pre id="code" hidden></pre>
+    </div>
+    <form id="ask" class="card row"><label>What is this address in the plan? <input name="address" spellcheck="false" autocomplete="off" placeholder="10.10.0.17"></label><output></output></form>
+  </div>
+</section>
+<section id="look" hidden>
+  <div class="card"><label>An address with its length or mask <input id="one" spellcheck="false" autocomplete="off" value="192.168.10.77/26"></label><dl id="facts"></dl></div>
+</section>
+<section id="lists" hidden>
+  <div class="card"><label>Blocks, addresses or ranges, one on each line <textarea id="many" rows="7" spellcheck="false">10.0.0.0/24
+10.0.1.0/24
+10.0.2.0/23
+10.0.4.10 - 10.0.4.20
+10.0.0.128/25</textarea></label><div id="answers"></div></div>
+</section>
+<section id="practice" hidden>
+  <form id="quiz" class="card"><p id="question"></p><label>Your answer <input name="answer" spellcheck="false" autocomplete="off"></label><div class="buttons"><button class="main">Check</button><button type="button" id="next">Another one</button></div><p id="verdict" role="status"></p><p id="score" class="quiet"></p></form>
+</section>
+</main>
+<footer class="quiet">Everything happens on this page. Nothing is sent anywhere.</footer>
+<script>/* script */</script>
+</body>
+</html>
